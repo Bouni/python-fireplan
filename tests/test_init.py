@@ -4,10 +4,13 @@ import random
 import fireplan
 
 
-def test_token():
-    token = "".join(
-        random.choice(string.ascii_uppercase + string.digits) for _ in range(64)
+def test_init(requests_mock):
+    secret = "BA4568A-F5A89EF"
+    division = "Musterhausen"
+    token = "***REMOVED***"
+    requests_mock.get(
+        "https://fireplanapi.azurewebsites.net/api/registerV2", text=token
     )
-    fp = fireplan.Fireplan(token)
-    assert fp.headers == {"utoken": token, "content-type": "application/json"}
-
+    fp = fireplan.Fireplan(secret, division)
+    assert requests_mock.called == True
+    assert fp.headers["utoken"] == token
